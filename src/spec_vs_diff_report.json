@@ -1,0 +1,72 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T08:49:32.543Z",
+  "summary": "The diff implements most of the requested voice recorder app: MediaRecorder-based recording with error states, local recordings list with playback/rename/delete/download, a warm non-blue/purple theme, Internet Identity sign-in/out UI, React Query-backed syncing to a Motoko canister, and UI rendering of the specified generated image filenames. The main gaps visible from the diff are around recording duration handling/display (REQ-2). The diff also adds several authorization/admin-token utilities and UI copy not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Show/manage recording duration (if available) in the recordings list.",
+      "reason": "The UI types include an optional duration field and duration formatting utilities are imported, but the diff does not show any logic that computes duration from the recorded audio nor clear evidence that duration is displayed in the list/row.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/types/recordings.ts",
+        "frontend/src/utils/audio.ts",
+        "frontend/src/components/RecordingRow.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Custom access-control/authorization framework in the backend (permissions, mixins) beyond caller-isolation required by the spec.",
+      "reason": "REQ-4 only requires per-caller isolation for CRUD operations; the diff adds an authorization subsystem and permission checks not mentioned in the BuildRequest.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Admin-token URL parameter handling and actor initialization with a secret token.",
+      "reason": "BuildRequest does not mention any admin token, secret URL params, or special initialization flows; these are additional behaviors.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Footer branding/link text ('Built with love using caffeine.ai').",
+      "reason": "No requirement asks for footer branding or external link; it is extra user-facing content.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessGate.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/AuthButton.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/RecorderPanel.tsx",
+    "frontend/src/components/RecordingRow.tsx",
+    "frontend/src/components/RecordingsList.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useBackendRecordings.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useMediaRecorder.ts",
+    "frontend/src/hooks/useRecordingTimer.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/types/recordings.ts",
+    "frontend/src/utils/audio.ts",
+    "frontend/src/utils/download.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

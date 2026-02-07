@@ -1,0 +1,217 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Voice recording app (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement in-browser voice recording UI using MediaRecorder with robust permission/unsupported/error states and a live timer.",
+      "acceptanceCriteria": [
+        "User can start recording after granting microphone permission.",
+        "User can pause and resume a recording without losing already captured audio.",
+        "User can stop a recording and see it appear as a new item ready for playback.",
+        "If microphone permission is denied, the UI shows an actionable error message and does not crash.",
+        "If MediaRecorder is not available, the UI shows an unsupported-browser message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useMediaRecorder.ts",
+          "operation": "create",
+          "description": "Create a React hook that wraps the browser MediaRecorder API (start/pause/resume/stop), accumulates audio chunks, exposes recorder state, detected mimeType, and provides clear error states for permission denied, no device, and unsupported browser."
+        },
+        {
+          "path": "frontend/src/hooks/useRecordingTimer.ts",
+          "operation": "create",
+          "description": "Create a small timer hook for the recorder UI that tracks elapsed time across pause/resume and exposes a formatted display value for the live recording timer."
+        },
+        {
+          "path": "frontend/src/components/RecorderPanel.tsx",
+          "operation": "create",
+          "description": "Build the recorder UI (Start, Pause/Resume, Stop controls; live timer; status messaging). Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Wire the RecorderPanel into the main app view so it is visible on initial load (no additional routes required)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add recordings management UI: list, playback, rename, delete, and download/export of recordings.",
+      "acceptanceCriteria": [
+        "After stopping a recording, it is shown in a recordings list with an audio player.",
+        "User can rename a recording and the new name persists after refresh (once saved to backend in REQ-4).",
+        "User can delete a recording and it is removed from the list.",
+        "User can download a recording as a file that plays in a standard media player/browser."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/recordings.ts",
+          "operation": "create",
+          "description": "Define frontend recording types for local (unsaved) recordings and backend-synced recordings, including fields needed for display (name, created time, duration if available, mimeType, size)."
+        },
+        {
+          "path": "frontend/src/utils/audio.ts",
+          "operation": "create",
+          "description": "Add audio utilities: create object URLs for Blob/bytes, derive a safe filename + extension from mimeType, attempt to compute duration when available, and cleanup/revoke object URLs."
+        },
+        {
+          "path": "frontend/src/utils/download.ts",
+          "operation": "create",
+          "description": "Add a browser download helper that triggers export of a recording to a local file using the recorded mimeType/derived extension."
+        },
+        {
+          "path": "frontend/src/components/RecordingsList.tsx",
+          "operation": "create",
+          "description": "Implement the recordings list UI with playback controls, rename, delete, and download actions. Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RecordingRow.tsx",
+          "operation": "create",
+          "description": "Create a focused row/item component used by RecordingsList (audio player, metadata, action buttons, inline rename). Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate RecordingsList so newly stopped local recordings appear immediately and can be played back, renamed (locally), deleted, and downloaded."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply a cohesive warm-neutral visual theme (no blue/purple dominance) across the app UI for an audio-tool look and feel.",
+      "acceptanceCriteria": [
+        "App UI uses a consistent palette and typography across header, recorder controls, and recordings list.",
+        "Primary/secondary/destructive actions are visually distinct and consistent.",
+        "Theme avoids blue/purple as the dominant palette."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the stylesheet imported by frontend/src/main.tsx and define the app theme using CSS variables/Tailwind layers with a warm neutral palette (e.g., sand/amber/charcoal) and consistent typography/spacing tokens."
+        },
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Align existing Tailwind base CSS variables with the chosen warm-neutral theme so design tokens remain consistent across build tooling and components."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Create an app shell/layout component providing consistent page structure (header, main content spacing, backgrounds) and reuse it across the app. Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap main UI in AppShell to ensure consistent theme application across recorder and recordings management sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Connect UI to backend for syncing recordings with React Query caching/invalidation: list, save/upload, fetch for playback, rename, and delete.",
+      "acceptanceCriteria": [
+        "On app load, recordings list is populated from the backend for the signed-in principal.",
+        "Saving a new recording uploads bytes + metadata and then the recording appears in the backend-sourced list.",
+        "Rename/delete actions persist via backend and remain correct after page reload.",
+        "React Query is used for requests, and cache invalidation/refetch keeps UI consistent after mutations."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/bytes.ts",
+          "operation": "create",
+          "description": "Add utilities to convert between Blob/ArrayBuffer/Uint8Array for uploading recorded audio and reconstructing audio for playback."
+        },
+        {
+          "path": "frontend/src/hooks/useBackendRecordings.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for backend recordings (list, create/upload, get for playback bytes, rename, delete) using the existing useActor hook and backend interface types; include proper cache keys and invalidation/refetch after mutations."
+        },
+        {
+          "path": "frontend/src/components/BackendSyncPanel.tsx",
+          "operation": "create",
+          "description": "Add UI controls for saving a local recording to the backend (when signed in) and displaying backend-synced recordings in the same list (or a clearly separated section). Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RecordingsList.tsx",
+          "operation": "modify",
+          "description": "Extend the recordings list to support backend-synced items: trigger playback by fetching bytes via React Query when needed, and wire rename/delete to backend mutations with proper cache invalidation. Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "On authenticated load, render backend recordings sourced from React Query; on stop, keep local recording visible immediately and offer a save-to-backend action that uploads and then refreshes the backend list."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add Internet Identity sign-in/sign-out UI and gate backend syncing behind authentication while keeping local recording/playback available when signed out.",
+      "acceptanceCriteria": [
+        "User can sign in and sign out via Internet Identity.",
+        "When signed out, the user can record and play back locally but cannot access backend-saved recordings.",
+        "When signed in, the user can save recordings and view previously saved recordings."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthButton.tsx",
+          "operation": "create",
+          "description": "Create a sign-in/sign-out button using the immutable useInternetIdentity hook; on logout, clear React Query cache to remove private data. This follows the selected 'authorization' component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAuthStatus.ts",
+          "operation": "create",
+          "description": "Create a small helper hook that derives authenticated/signed-out UI state from useInternetIdentity (and optionally fetches the caller role when authenticated) for consistent gating of backend features. Verify the 'authorization' component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Implement a header that includes app branding and the AuthButton, and supports displaying a clear signed-in/signed-out state message. Compose existing shadcn/ui primitives (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AccessGate.tsx",
+          "operation": "create",
+          "description": "Create a lightweight UI gate component that hides backend-only sections when signed out and shows an English call-to-action to sign in; keep local recorder/playback always accessible. Verify the 'authorization' component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Header into the app; gate backend list/save/rename/delete behind authentication while leaving local recording and playback available when signed out."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add and render static generated images (logo + hero illustration) from frontend/public/assets/generated in the UI.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated with the specified filenames.",
+        "App displays the logo in the header/navigation area.",
+        "App displays the hero/header illustration on the main recording screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/voice-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated app logo asset at frontend/public/assets/generated/voice-logo.dim_512x512.png (static asset consumed by the frontend)."
+        },
+        {
+          "path": "frontend/public/assets/generated/voice-hero.dim_1200x400.png",
+          "operation": "create",
+          "description": "Add the generated hero/header illustration at frontend/public/assets/generated/voice-hero.dim_1200x400.png (static asset consumed by the frontend)."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Render the logo image from frontend/public/assets/generated/voice-logo.dim_512x512.png in the header/branding area."
+        },
+        {
+          "path": "frontend/src/components/RecorderPanel.tsx",
+          "operation": "modify",
+          "description": "Render the hero illustration from frontend/public/assets/generated/voice-hero.dim_1200x400.png on the main recording screen, styled consistently with the warm-neutral theme."
+        }
+      ]
+    }
+  ]
+}

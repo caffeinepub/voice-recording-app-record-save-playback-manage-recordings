@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Voice recording app project",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimalist microphone-and-waveform app logo on transparent background (voice-logo.dim_512x512.png)\n- Wide abstract waveform header illustration with warm neutral palette (voice-hero.dim_1200x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-voice-recording-ui-that-uses-the-browser-mediarecorder-api-to-record-microphone-audio-with-controls-for-start-pause-resume-stop-and-a-live-recording-timer-including-clear-permission-error-states-mic-denied-no-mic-available-unsupported-browser",
+      "title": "Create a voice recording UI that uses the browser MediaRecorder API to record microphone audio with controls for Start, Pause/Resume, Stop, and a live recording timer, including clear permission/error states (mic denied, no mic available, unsupported browser).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-recordings-management-in-the-ui-list-recordings-with-name-created-time-duration-if-available-playback-controls-rename-delete-and-download-export-to-a-local-file-e-g-webm-or-ogg-depending-on-the-captured-mimetype",
+      "title": "Implement recordings management in the UI: list recordings with name, created time, duration (if available), playback controls, rename, delete, and download/export to a local file (e.g., .webm or .ogg depending on the captured mimeType).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-apply-a-cohesive-visual-theme-for-the-app-colors-typography-spacing-components-with-a-distinct-style-suitable-for-an-audio-tool-applied-consistently-across-all-screens-components-do-not-use-a-blue-purple-theme",
+      "title": "Design and apply a cohesive visual theme for the app (colors, typography, spacing, components) with a distinct style suitable for an audio tool, applied consistently across all screens/components (do not use a blue/purple theme).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-frontend-to-the-backend-to-sync-recordings-after-stopping-a-recording-allow-saving-it-to-the-canister-on-load-fetch-the-user-s-recordings-list-support-playback-by-fetching-audio-bytes-from-the-canister-ensure-rename-delete-operations-update-both-ui-state-and-backend-state-using-react-query-for-caching-and-refetch-invalidation",
+      "title": "Connect the frontend to the backend to sync recordings: after stopping a recording, allow saving it to the canister; on load, fetch the user’s recordings list; support playback by fetching audio bytes from the canister; ensure rename/delete operations update both UI state and backend state, using React Query for caching and refetch/invalidation.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-authentication-aware-flow-using-internet-identity-show-a-clear-sign-in-sign-out-ui-require-sign-in-to-save-fetch-recordings-from-the-backend-while-still-allowing-purely-local-recording-and-playback-before-sign-in",
+      "title": "Add an authentication-aware flow using Internet Identity: show a clear sign-in/sign-out UI; require sign-in to save/fetch recordings from the backend, while still allowing purely local recording and playback before sign-in.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-images-to-the-frontend-and-render-them-in-the-ui-from-frontend-public-assets-generated-an-app-logo-and-a-simple-header-hero-illustration-consistent-with-the-chosen-theme",
+      "title": "Add static generated images to the frontend and render them in the UI (from frontend/public/assets/generated): an app logo and a simple header/hero illustration consistent with the chosen theme.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a voice recording app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add backend support to persist voice recordings per user principal: store recording metadata (id, owner, name, createdAt, mimeType, sizeBytes) and the audio Blob, and expose canister methods to create/upload, list, fetch/download, rename, and delete recordings.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Voice recording app (record, save, playback, manage recordings)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

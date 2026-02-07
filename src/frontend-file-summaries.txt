@@ -1,0 +1,17 @@
+{
+  "frontend/src/index.css": "Global styles with warm sand/amber palette for light mode and charcoal/amber for dark mode using OKLCH color system, plus custom recording pulse animation.",
+  "frontend/src/App.tsx": "Main application component managing local recordings state and coordinating between RecorderPanel and RecordingsList with theme provider.",
+  "frontend/src/components/AppShell.tsx": "Layout wrapper providing consistent page structure with header, main content area, and footer with caffeine.ai attribution.",
+  "frontend/src/components/Header.tsx": "Application header displaying logo, app title, and authentication button in a sticky navigation bar.",
+  "frontend/src/components/AuthButton.tsx": "Internet Identity sign-in/sign-out button with loading states and query cache clearing on logout.",
+  "frontend/src/components/RecorderPanel.tsx": "Main recording interface with start/pause/resume/stop controls, live timer, hero image, and optional recording name input.",
+  "frontend/src/components/RecordingsList.tsx": "Tabbed interface displaying local and backend-saved recordings with access gate for authenticated features.",
+  "frontend/src/components/RecordingRow.tsx": "Individual recording item with audio playback, rename, delete, download, and save-to-backend actions, using type guards to handle both LocalRecording (Blob) and Metadata (Uint8Array) types correctly.",
+  "frontend/src/components/AccessGate.tsx": "Authentication gate component showing sign-in prompt for unauthenticated users accessing backend features.",
+  "frontend/src/hooks/useMediaRecorder.ts": "React hook wrapping browser MediaRecorder API with state management, error handling, and permission checks.",
+  "frontend/src/hooks/useRecordingTimer.ts": "Timer hook tracking elapsed recording time with formatted display and pause/resume support.",
+  "frontend/src/hooks/useBackendRecordings.ts": "React Query hooks for backend operations (list, save, rename, delete) with cache invalidation and toast notifications.",
+  "frontend/src/utils/audio.ts": "Audio utility functions for formatting bytes, duration, file extensions, and creating/revoking audio URLs with proper Uint8Array to Blob conversion.",
+  "frontend/src/utils/download.ts": "Browser download helper triggering file export with proper filename and extension based on mime type.",
+  "frontend/src/types/recordings.ts": "TypeScript interfaces for local and backend recording data structures."
+}

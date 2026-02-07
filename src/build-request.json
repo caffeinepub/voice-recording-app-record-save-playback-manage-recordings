@@ -1,0 +1,166 @@
+{
+  "kind": "build_request",
+  "title": "Voice recording app (record, save, playback, manage recordings)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a voice recording UI that uses the browser MediaRecorder API to record microphone audio with controls for Start, Pause/Resume, Stop, and a live recording timer, including clear permission/error states (mic denied, no mic available, unsupported browser).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can start recording after granting microphone permission.",
+        "User can pause and resume a recording without losing already captured audio.",
+        "User can stop a recording and see it appear as a new item ready for playback.",
+        "If microphone permission is denied, the UI shows an actionable error message and does not crash.",
+        "If MediaRecorder is not available, the UI shows an unsupported-browser message."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement recordings management in the UI: list recordings with name, created time, duration (if available), playback controls, rename, delete, and download/export to a local file (e.g., .webm or .ogg depending on the captured mimeType).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After stopping a recording, it is shown in a recordings list with an audio player.",
+        "User can rename a recording and the new name persists after refresh (once saved to backend in REQ-4).",
+        "User can delete a recording and it is removed from the list.",
+        "User can download a recording as a file that plays in a standard media player/browser."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Design and apply a cohesive visual theme for the app (colors, typography, spacing, components) with a distinct style suitable for an audio tool, applied consistently across all screens/components (do not use a blue/purple theme).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App UI uses a consistent palette and typography across header, recorder controls, and recordings list.",
+        "Primary/secondary/destructive actions are visually distinct and consistent.",
+        "Theme avoids blue/purple as the dominant palette."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add backend support to persist voice recordings per user principal: store recording metadata (id, owner, name, createdAt, mimeType, sizeBytes) and the audio Blob, and expose canister methods to create/upload, list, fetch/download, rename, and delete recordings.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides methods to: create/upload a recording, list recordings for caller, get recording data by id (caller-only), rename by id (caller-only), and delete by id (caller-only).",
+        "Recordings are isolated by caller principal; one user cannot read or modify another user’s recordings.",
+        "Recorded audio is stored and can be retrieved as the same bytes that were uploaded."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the frontend to the backend to sync recordings: after stopping a recording, allow saving it to the canister; on load, fetch the user’s recordings list; support playback by fetching audio bytes from the canister; ensure rename/delete operations update both UI state and backend state, using React Query for caching and refetch/invalidation.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On app load, recordings list is populated from the backend for the signed-in principal.",
+        "Saving a new recording uploads bytes + metadata and then the recording appears in the backend-sourced list.",
+        "Rename/delete actions persist via backend and remain correct after page reload.",
+        "React Query is used for requests, and cache invalidation/refetch keeps UI consistent after mutations."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add an authentication-aware flow using Internet Identity: show a clear sign-in/sign-out UI; require sign-in to save/fetch recordings from the backend, while still allowing purely local recording and playback before sign-in.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign in and sign out via Internet Identity.",
+        "When signed out, the user can record and play back locally but cannot access backend-saved recordings.",
+        "When signed in, the user can save recordings and view previously saved recordings."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add static generated images to the frontend and render them in the UI (from frontend/public/assets/generated): an app logo and a simple header/hero illustration consistent with the chosen theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make me a voice recording app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated with the specified filenames.",
+        "App displays the logo in the header/navigation area.",
+        "App displays the hero/header illustration on the main recording screen."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx (treat as immutable).",
+    "User-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Real-time/live sharing, streaming to other users, or collaborative features.",
+    "External storage/CDN integration for large audio libraries.",
+    "Speech-to-text transcription or AI features.",
+    "Mobile-native app packaging (iOS/Android)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist microphone-and-waveform app logo on transparent background (voice-logo.dim_512x512.png)",
+      "Wide abstract waveform header illustration with warm neutral palette (voice-hero.dim_1200x400.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

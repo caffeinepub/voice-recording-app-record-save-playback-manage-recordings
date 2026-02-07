@@ -1,0 +1,136 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-voice-recording-ui-that-uses-the-browser-mediarecorder-api-to-record-microphone-audio-with-controls-for-start-pause-resume-stop-and-a-live-recording-timer-including-clear-permission-error-states-mic-denied-no-mic-available-unsupported-browser",
+      "featureTitle": "Create a voice recording UI that uses the browser MediaRecorder API to record microphone audio with controls for Start, Pause/Resume, Stop, and a live recording timer, including clear permission/error states (mic denied, no mic available, unsupported browser).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RecorderPanel.tsx",
+        "frontend/src/hooks/useMediaRecorder.ts",
+        "frontend/src/hooks/useRecordingTimer.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-recordings-management-in-the-ui-list-recordings-with-name-created-time-duration-if-available-playback-controls-rename-delete-and-download-export-to-a-local-file-e-g-webm-or-ogg-depending-on-the-captured-mimetype",
+      "featureTitle": "Implement recordings management in the UI: list recordings with name, created time, duration (if available), playback controls, rename, delete, and download/export to a local file (e.g., .webm or .ogg depending on the captured mimeType).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RecordingRow.tsx",
+        "frontend/src/components/RecordingsList.tsx",
+        "frontend/src/types/recordings.ts",
+        "frontend/src/utils/audio.ts",
+        "frontend/src/utils/download.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-apply-a-cohesive-visual-theme-for-the-app-colors-typography-spacing-components-with-a-distinct-style-suitable-for-an-audio-tool-applied-consistently-across-all-screens-components-do-not-use-a-blue-purple-theme",
+      "featureTitle": "Design and apply a cohesive visual theme for the app (colors, typography, spacing, components) with a distinct style suitable for an audio tool, applied consistently across all screens/components (do not use a blue/purple theme).",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-the-frontend-to-the-backend-to-sync-recordings-after-stopping-a-recording-allow-saving-it-to-the-canister-on-load-fetch-the-user-s-recordings-list-support-playback-by-fetching-audio-bytes-from-the-canister-ensure-rename-delete-operations-update-both-ui-state-and-backend-state-using-react-query-for-caching-and-refetch-invalidation",
+      "featureTitle": "Connect the frontend to the backend to sync recordings: after stopping a recording, allow saving it to the canister; on load, fetch the user’s recordings list; support playback by fetching audio bytes from the canister; ensure rename/delete operations update both UI state and backend state, using React Query for caching and refetch/invalidation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RecordingsList.tsx",
+        "frontend/src/hooks/useBackendRecordings.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-authentication-aware-flow-using-internet-identity-show-a-clear-sign-in-sign-out-ui-require-sign-in-to-save-fetch-recordings-from-the-backend-while-still-allowing-purely-local-recording-and-playback-before-sign-in",
+      "featureTitle": "Add an authentication-aware flow using Internet Identity: show a clear sign-in/sign-out UI; require sign-in to save/fetch recordings from the backend, while still allowing purely local recording and playback before sign-in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AccessGate.tsx",
+        "frontend/src/components/AuthButton.tsx",
+        "frontend/src/components/Header.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-generated-images-to-the-frontend-and-render-them-in-the-ui-from-frontend-public-assets-generated-an-app-logo-and-a-simple-header-hero-illustration-consistent-with-the-chosen-theme",
+      "featureTitle": "Add static generated images to the frontend and render them in the UI (from frontend/public/assets/generated): an app logo and a simple header/hero illustration consistent with the chosen theme.",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/RecorderPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
